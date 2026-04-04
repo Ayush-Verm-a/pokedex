@@ -22,14 +22,21 @@ export async function startREPL(state: State) {
             rl.prompt();
             return;
         } else {
-            if (words[0] in commands) {
+            const cmd = words[0];
+            if (cmd in commands) {
                 try {
-                    await commands[words[0]].callback(state);
+                    if (cmd === "explore") {
+                        await commands[cmd].callback(state, words[1]);
+                    } else {
+                        await commands[cmd].callback(state);
+                    }
                 } catch (err) {
                     console.log(err);
                 }
             } else {
-                console.log("Unknown command");
+                console.log(
+                    `Unknown command: ${cmd}. Type "help" for a list of commands`,
+                );
             }
             rl.prompt();
         }
