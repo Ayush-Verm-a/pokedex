@@ -1,7 +1,7 @@
 import { createInterface, type Interface } from "readline";
 import { cleanInput } from "./repl.js";
 import { getCommands } from "./command_list.js";
-import { PokeAPI } from "./pokeapi.js";
+import { PokeAPI, Pokemon } from "./pokeapi.js";
 
 export type State = {
     rl: Interface;
@@ -9,6 +9,7 @@ export type State = {
     poke: PokeAPI;
     nextLocationURL: string;
     prevLocationURL: string;
+    caughtPokemons: Record<string, Pokemon>;
 };
 
 export type CLICommand = {
@@ -32,5 +33,14 @@ export function initState(cacheInterval: number): State {
 
     let prevLocationURL = "";
 
-    return { rl, commands, poke, nextLocationURL, prevLocationURL };
+    const caughtPokemons = {};
+
+    return {
+        rl,
+        commands,
+        poke,
+        nextLocationURL,
+        prevLocationURL,
+        caughtPokemons,
+    };
 }

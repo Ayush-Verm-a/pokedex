@@ -23,15 +23,12 @@ export async function startREPL(state: State) {
             return;
         } else {
             const cmd = words[0];
+            const args = words.slice(1);
             if (cmd in commands) {
                 try {
-                    if (cmd === "explore") {
-                        await commands[cmd].callback(state, words[1]);
-                    } else {
-                        await commands[cmd].callback(state);
-                    }
+                    await commands[cmd].callback(state, ...args);
                 } catch (err) {
-                    console.log(err);
+                    console.log((err as Error).message);
                 }
             } else {
                 console.log(
